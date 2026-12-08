@@ -24,7 +24,7 @@ What is in each folder:
 - `1. assets` the technical workflow figure
 - `2. environment` conda environment files and the local `river_dl` package
 - `3. data_prep_code` the scripts that build the input data set
-- `4. example` one prepared basin, as a format reference
+- `4. example_trimmed` a shortened example basin that shows the input format
 - `5. model` training and evaluation code
 - `6. result_analysis` trend statistics and the numbers quoted in the text
 - `7. plot_code` the figure scripts
@@ -119,23 +119,18 @@ The R scripts then attach the variables to the same parquet, one group each:
 
 ## 4. Example basin
 
-`4. example/eu_monthly_lev03_prep/2030005690` is one finished basin and shows the
-format the model expects. One folder per basin, named after the basin id, with
-three files:
+`4. example_trimmed/eu_monthly_lev03_prep/2030005690` contains a shortened
+example that shows the input format expected by RiverNet. To fit GitHub's
+25 MB per-file limit for browser uploads, the example covers the first 60
+months of the original 492-month record, from January 1982 through December
+1986.
 
-- `2030005690_input.parquet` one row per segment and month. Columns are date,
-  seg_id_nat, the 12 dynamic variables (pev, sro, ssro, t2m, tp, u10, v10, lai,
-  gw, sd, ssrd, sm), the 14 static attributes (DRAINAGE, IL, NONSOIL, PHASE1,
-  PHASE2, REF_DEPTH, ROOTS, SWR, AWC_CLASS, T_TEXTURE, dem, seg_length,
-  basin_area, upland_area) and GloFAS discharge. This basin has 1448 segments and
-  492 months, 712,416 rows.
-- `Q_observations.csv` with columns seg_id_nat, date, Q_obs, station_id.
-- `distance_matrix_major.npz` with the arrays upstream, downstream, updown and
-  rowcolnames.
-
-Anything else the preparation steps may leave in the folder, such as the zarr
-intermediates or a second copy of the distance matrix under another name, is not
-read by the model and can be deleted.
+- `2030005690_input.parquet` retains all 1,448 river segments and all 40
+  columns. With one row per segment and month, the shortened table contains
+  86,880 rows.
+- `Q_observations.csv` contains 468 gauge observations from the same period.
+- `distance_matrix_major.npz` contains the river-network distance matrices
+  and segment IDs for the example basin.
 
 ## 5. Model
 
